@@ -8,7 +8,7 @@ Official code and sample benchmark data for **"HAVE: A Hierarchical and Fine-Gra
 
 HAVE consists of three key components:
 
-**(1) Hierarchical 25-Dimension Taxonomy**: Decomposes T2AV quality into four domains—**Video Quality** (5), **Audio Quality** (5), **Audio-Video Consistency** (11), and **Condition Consistency** (4)—isolating specific capabilities that are often entangled under broad metrics.
+**(1) Hierarchical 25-Dimension Taxonomy**: Decomposes T2AV quality into four domains—**Video Quality**, **Audio Quality**, **Audio-Video Consistency**, and **Condition Consistency**—isolating specific capabilities that are often entangled under broad metrics.
 
 **(2) Dedicated Evaluators & Expert-Guided Calibration**: Assigns either a task-specific model or a multimodal large language model (MLLM) scorer to each dimension, calibrated against expert human annotations to ensure strong alignment with human perception.
 
