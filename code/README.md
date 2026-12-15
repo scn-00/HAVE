@@ -1,11 +1,6 @@
 # HAVE: A Hierarchical and Fine-Grained Evaluation Framework for Text-to-Audio-Visual Generation
 
-Official repository for the **AAAI 2027** paper:
-
-> **HAVE: A Hierarchical and Fine-Grained Evaluation Framework for Text-to-Audio-Visual Generation**  
-> Chunnan Shang¹, Xue Yang², Wenjie Zhou², Yuanyang Li¹, Jianshan Zhao², Pengfei Zhang², En Lin², Haijun Li², Longyue Wang², Weihua Luo², Gaoang Wang¹*, Hongwei Wang¹*  
-> ¹Zhejiang University, Hangzhou, China &nbsp;|&nbsp; ²Alibaba Group, Hangzhou, China  
-> *Corresponding authors
+Official code for the **AAAI 2027** paper **"HAVE: A Hierarchical and Fine-Grained Evaluation Framework for Text-to-Audio-Visual Generation"**.
 
 ---
 

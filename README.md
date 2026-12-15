@@ -2,9 +2,6 @@
 
 Official code and sample benchmark data for **"HAVE: A Hierarchical and Fine-Grained Evaluation Framework for Text-to-Audio-Visual Generation"**.
 
-> Chunnan Shang¹, Xue Yang², Wenjie Zhou², Yuanyang Li¹, Jianshan Zhao², Pengfei Zhang², En Lin², Haijun Li², Longyue Wang², Weihua Luo², Gaoang Wang¹*, Hongwei Wang¹*  
-> ¹Zhejiang University, Hangzhou, China &nbsp;|&nbsp; ²Alibaba Group, Hangzhou, China (*Corresponding authors)
-
 ## Introduction
 
 **HAVE (Hierarchical Audio-Visual Evaluation)** is a fine-grained, sample-adaptive evaluation framework for systematic Text-to-Audio-Visual (T2AV) generation diagnosis. Existing T2AV evaluation methods either focus on narrow, scenario-specific protocols or rely on coarse-grained proxy metrics that conflate distinct audio-visual capabilities. HAVE addresses these limitations by decomposing T2AV evaluation into **25 explicit dimensions** across four complementary domains and pairing each dimension with a dedicated, expert-calibrated evaluator.
