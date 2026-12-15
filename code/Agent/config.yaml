@@ -1,0 +1,34 @@
+# Agent runtime config
+
+# ============ LLM Models ============
+# Reasoning LLM (dimension_selection / report_gen / text extraction, pure text/multimodal reasoning)
+qwen_plus_model: "qwen-plus"
+
+# Video recognition LLM (watches video)
+qwen_omni_model: "qwen3-omni-flash"
+
+# Report generation LLM (can be same as qwen_plus; keep separate for easier model swap)
+report_model: "qwen-plus"
+
+# DashScope OpenAI-compatible mode
+dashscope_base_url: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+
+# Single request timeout (seconds)
+request_timeout_sec: 180
+
+# Phase 1 per-sample LLM concurrency limit (recognition + selection)
+llm_concurrency: 8
+
+
+# ============ HAVE Script Execution ============
+# HAVE code root (read-only). Default: auto-derived from repo structure; can override with absolute path.
+have_root: null            # null = auto-use <repo>/HAVE
+
+# Python interpreter (for subprocess running HAVE scripts). null = use current sys.executable
+have_python: null
+
+# Phase 2 GPU serial (original HAVE script is single-process, afraid of concurrent GPU memory explosion)
+gpu_serial: true
+
+# Single dimension script timeout (seconds); timeout marks error, does not halt batch
+script_timeout_sec: 3600

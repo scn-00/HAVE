@@ -1,0 +1,67 @@
+# ============================================================
+# HAVE Benchmark - Python Dependencies
+# Install: pip install -r requirements.txt
+# ============================================================
+
+# --- PyTorch (CUDA 12.4) ---
+torch==2.6.0
+torchaudio==2.6.0
+torchvision==0.21.0
+
+# --- Core Scientific ---
+numpy==2.2.6
+scipy==1.15.3
+librosa==0.11.0
+soundfile==0.13.1
+pyloudnorm==0.2.0
+pandas==2.3.3
+
+# --- Computer Vision ---
+opencv-python==4.12.0.88
+ultralytics==8.4.12
+decord==0.6.0
+scenedetect==0.6.7.1
+
+# --- Image Quality Assessment (MUSIQ / VBench) ---
+pyiqa==0.1.15.post2
+
+# --- ASR / Speech ---
+openai-whisper==20250625
+faster-whisper==1.2.1
+whisperx==3.7.6
+ctranslate2==4.6.3
+speechbrain==1.0.3
+Resemblyzer==0.1.4
+
+# --- Audio Processing ---
+audio-separator==0.41.1
+laion_clap==1.1.7
+torchlibrosa==0.1.0
+
+# --- HuggingFace / Transformers ---
+huggingface-hub==0.36.0
+transformers==4.57.3
+accelerate==1.12.0
+tokenizers==0.22.2
+sentencepiece==0.2.1
+
+# --- CLIP / ViCLIP ---
+clip @ git+https://github.com/openai/CLIP.git
+timm==1.0.24
+einops==0.8.1
+
+# --- Speaker Diarization (WhisperX diarization) ---
+pyannote.audio==3.4.0
+
+# --- LLM API ---
+openai==2.41.0
+requests==2.32.5
+
+# --- Model Download & Config ---
+gdown==5.2.1
+omegaconf==2.3.0
+onnxruntime==1.23.2
+ffmpeg-python==0.2.0
+
+# --- Utilities ---
+tqdm==4.67.1

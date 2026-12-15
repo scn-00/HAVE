@@ -1,0 +1,403 @@
+# HAVE / VABench — 25 
+#
+
+
+
+dimensions:
+
+  # ============================================================
+  # Video Quality (5) — VBench/VBench2.0
+  # ============================================================
+  - name: image_quality
+    display_name: "Image Quality"
+    domain: video_quality
+    group: intra_frame_quality
+    implemented: true
+    reference: "VBench [21]"
+    metric_unit: "VBench Image Quality score (higher better)"
+    description: |
+      Low-level visual fidelity of individual frames: sharpness/blurriness,
+      noise, compression artifacts, color-contrast balance.
+    applies_when: |
+      Always applicable when a video stream is present. Treat as a default
+      single-modal video check.
+
+  - name: aesthetic_quality
+    display_name: "Aesthetic Quality"
+    domain: video_quality
+    group: intra_frame_quality
+    implemented: true
+    reference: "VBench [21]"
+    metric_unit: "VBench Aesthetic Quality score (higher better)"
+    description: |
+      High-level visual appeal: artistic composition and alignment with
+      human aesthetic preferences.
+    applies_when: |
+      Always applicable when a video stream is present.
+
+  - name: background_consistency
+    display_name: "Background Consistency"
+    domain: video_quality
+    group: inter_frame_consistency
+    implemented: true
+    reference: "VBench [21]"
+    metric_unit: "VBench Background Consistency score (higher better)"
+    description: |
+      Whether the spatial environment / background remains stable
+      throughout the video without unintended shifts.
+    applies_when: |
+      Applies to videos where the background is meant to stay coherent
+      (single scene, continuous take). Skip if the prompt explicitly asks
+      for scene changes or rapid environment switching.
+
+  - name: human_identity
+    display_name: "Human Identity Consistency"
+    domain: video_quality
+    group: inter_frame_consistency
+    implemented: true
+    reference: "VBench2.0 [44]"
+    metric_unit: "VBench2.0 Human Identity score (higher better)"
+    description: |
+      Whether facial features of human subject(s) are preserved invariantly
+      across frames.
+    applies_when: |
+      Applies when the video contains at least one visible human face for
+      a non-trivial duration. Skip if no person is visible or if faces are
+      occluded throughout.
+
+  - name: human_clothes
+    display_name: "Human Clothes Consistency"
+    domain: video_quality
+    group: inter_frame_consistency
+    implemented: true
+    reference: "VBench2.0 [44]"
+    metric_unit: "VBench2.0 Human Clothes score (higher better)"
+    description: |
+      Whether human attire / outfits remain coherent throughout the video.
+    applies_when: |
+      Applies when a human subject is visible long enough that clothing is
+      identifiable. Skip if no person is visible or the subject only
+      appears briefly.
+
+  # ============================================================
+  # Audio Quality (5) — VABench
+  # ============================================================
+  - name: stability
+    display_name: "Stability"
+    domain: audio_quality
+    group: acoustic_perception
+    implemented: true
+    reference: "[38][8] speaker / loudness / spectral variance"
+    metric_unit: "Aggregated stability score (higher better)"
+    description: |
+      Penalises high variance in speaker identity, RMS energy, integrated
+      loudness, and spectral characteristics over time. Captures unnatural
+      volume swings or harsh piercing sounds.
+    applies_when: |
+      Applies whenever the sample has an audio track of non-trivial
+      duration. Skip only for completely silent samples.
+
+  - name: purity
+    display_name: "Purity"
+    domain: audio_quality
+    group: acoustic_perception
+    implemented: true
+    reference: "Mel-Band RoFormer [30] + SNR"
+    metric_unit: "SNR-based purity score (higher better)"
+    description: |
+      Auditory cleanliness — quantifies static, grainy noise, and other
+      perceived impurities via Mel-Band RoFormer + SNR.
+    applies_when: |
+      Applies whenever the sample has an audio track. Skip for completely
+      silent samples.
+
+  - name: frequency_fullness
+    display_name: "Frequency Fullness (Acoustic Fullness)"
+    domain: audio_quality
+    group: acoustic_perception
+    implemented: true
+    reference: "MLLM judge [13]"
+    metric_unit: "VLM-judged fullness score"
+    description: |
+      Perceived auditory richness — completeness of frequency bands and
+      balance of energy distribution. Penalises hollow or flat audio.
+      (Also known as "Acoustic Fullness" in some references;
+      "Frequency Fullness" in the benchmark table.)
+    applies_when: |
+      Applies whenever the sample has an audio track. Skip for completely
+      silent samples.
+
+  - name: naturalness
+    display_name: "Naturalness"
+    domain: audio_quality
+    group: cognitive_perception
+    implemented: true
+    reference: "VABench [20] (NISQA)"
+    metric_unit: "NISQA naturalness score (higher better, ~0-5)"
+    description: |
+      Whether generated human voices sound lifelike and organic. Penalises
+      robotic or overtly synthesised timbres.
+    applies_when: |
+      Applies when the audio contains human speech / vocalisation. Skip if
+      audio is purely music, ambient sound, or silence.
+
+  - name: speech_clarity
+    display_name: "Speech Clarity"
+    domain: audio_quality
+    group: cognitive_perception
+    implemented: true
+    reference: "VABench [20]"
+    metric_unit: "Speech clarity score (higher better)"
+    description: |
+      Intelligibility of spoken words — whether the linguistic message is
+      distinctly audible without being drowned by background noise.
+    applies_when: |
+      Applies when the audio contains speech. Skip if the sample has no
+      speech (music-only, SFX-only, silent).
+
+  # ============================================================
+  # Video-Audio Coherence (11)
+  # ============================================================
+
+  # --- Semantic Consistency (4) ---
+  - name: subject_consistency
+    display_name: "Subject Consistency"
+    domain: video_audio_coherence
+    group: semantic_consistency
+    implemented: true
+    reference: "DINO [43] + ECAPA-TDNN [9]"
+    metric_unit: "Cosine similarity, duration-weighted (higher better)"
+    description: |
+      Continuous stability of the visual subject alongside persistence of
+      its corresponding audio voiceprint. Combines DINO frame features
+      with ECAPA-TDNN speaker embeddings, fused by duration-weighted
+      cosine similarity.
+    applies_when: |
+      Applies when there is an identifiable visual subject AND audio of
+      that subject (typically a speaking person, or a sound-emitting
+      object visible on screen). Skip if subject is absent in either
+      modality.
+
+  - name: action_consistency
+    display_name: "Action Consistency"
+    domain: video_audio_coherence
+    group: semantic_consistency
+    implemented: true
+    reference: "MLLM judge [13]"
+    metric_unit: "VLM-judged alignment score"
+    description: |
+      Whether depicted visual actions strictly match the corresponding
+      acoustic events (e.g. footsteps audible iff feet visibly walk).
+    applies_when: |
+      Applies when the video shows a discernible action AND audio
+      contains a sound that is supposed to correspond to that action.
+      Skip for static talking-head shots with only speech.
+
+  - name: scene_consistency
+    display_name: "Scene Consistency"
+    domain: video_audio_coherence
+    group: semantic_consistency
+    implemented: true
+    reference: "MLLM judge [13]"
+    metric_unit: "VLM-judged scene alignment score"
+    description: |
+      Whether the visual environment harmonises with the ambient acoustic
+      background. Compares scene cues from environmental sounds /
+      narration with visual location, weather, lighting.
+    applies_when: |
+      Applies when the audio contains environmental / ambient cues
+      (background sounds, narration mentioning location). Skip for clean
+      vocals with no ambience.
+
+  - name: causality_consistency
+    display_name: "Causality Consistency"
+    domain: video_audio_coherence
+    group: semantic_consistency
+    implemented: true
+    reference: "MLLM judge [13]"
+    metric_unit: "VLM-judged causal-chain score"
+    description: |
+      Logical cause-effect realism between visual actions and their
+      generated sounds. Scores precondition-result matching, event
+      sequence logic, continuity of state changes.
+    applies_when: |
+      Applies when the sample contains an event with a clear
+      cause-and-effect structure (something happens visually, sound
+      follows or vice versa). Skip for pure monologue / static scenes.
+
+  # --- Perception Consistency (3) ---
+  - name: scale_consistency
+    display_name: "Scale Consistency"
+    domain: video_audio_coherence
+    group: perception_consistency
+    implemented: true
+    reference: "VLM judge [13]"
+    metric_unit: "VLM-judged scale alignment score"
+    description: |
+      Whether the visual scale of objects is compatible with the
+      acoustic characteristics of their sounds (e.g. larger objects →
+      louder / heavier sounds).
+    applies_when: |
+      Applies when the video shows a sound-emitting object with
+      perceivable physical size AND the audio contains its sound. Skip
+      for talking-head only or pure narration.
+
+  - name: spatial_consistency
+    display_name: "Spatial Consistency"
+    domain: video_audio_coherence
+    group: perception_consistency
+    implemented: true
+    reference: "YOLO [10]"
+    metric_unit: "Distance-loudness correlation score"
+    description: |
+      Whether audio loudness and spatial perception dynamically align
+      with the visual distance between sound source and camera (sound
+      should attenuate as object moves away).
+    applies_when: |
+      Applies when the video contains a moving sound source whose visual
+      distance to the camera changes over time. Skip for static-shot
+      monologue or videos where sound source distance is constant.
+
+  - name: atmosphere_consistency
+    display_name: "Atmosphere Consistency"
+    domain: video_audio_coherence
+    group: perception_consistency
+    implemented: true
+    reference: "VLM judge [13]"
+    metric_unit: "VLM-judged atmosphere alignment score"
+    description: |
+      Whether the visual mood / lighting aligns with the acoustic vibe and
+      reverberation, ensuring a coherent audiovisual atmosphere.
+    applies_when: |
+      Applies when both modalities carry mood-bearing cues (lighting,
+      colour grading on visual side; reverb, ambience, music on audio
+      side). Skip for clean dry voice over a flat scene.
+
+  # --- Temporal Consistency (3) ---
+  - name: lip_synchronization
+    display_name: "Lip Synchronization"
+    domain: video_audio_coherence
+    group: temporal_consistency
+    implemented: true
+    reference: "VABench [20] / SyncNet"
+    metric_unit: "LSE-C (higher better) and LSE-D (lower better)"
+    description: |
+      Precise coordination between mouth movements and spoken phonemes.
+    applies_when: |
+      Applies when a human face is visibly speaking on camera AND the
+      audio track contains speech. Does NOT apply to off-screen
+      narration, animal subjects, or scenes without visible mouths.
+
+  - name: time_synchronization
+    display_name: "Time Synchronization"
+    domain: video_audio_coherence
+    group: temporal_consistency
+    implemented: true
+    reference: "Synchformer [23]"
+    metric_unit: "Synchformer alignment score / motion-energy correlation"
+    description: |
+      Exact temporal alignment between visual events and audio onset.
+      Synchformer for speech segments; motion-intensity vs audio-energy
+      correlation for general non-speech events.
+    applies_when: |
+      Applies when there are discrete onset events (speech start, action
+      sound) that should align in time. Skip for ambient-only audio
+      with no visual onset.
+
+  - name: multi_shot_consistency
+    display_name: "Multi-Shot Consistency"
+    domain: video_audio_coherence
+    group: temporal_consistency
+    implemented: true
+    reference: "ViCLIP [39] + CLAP [40] + AudioSet [11]"
+    metric_unit: "Duration-weighted transition similarity (higher better)"
+    description: |
+      Whether subject and event semantics remain logically stable across
+      multiple consecutive shots. Uses ViCLIP for visual transitions,
+      CLAP + speaker verification for audio, AudioSet to balance them.
+    applies_when: |
+      Applies ONLY when the video contains 2 or more distinct shots /
+      scene cuts. Skip for single-take monologue / vlog content (most
+      single-take content has few shot changes).
+
+  # --- Audio-Video Plausibility (1) ---
+  - name: audio_video_plausibility
+    display_name: "Audio-Video Plausibility"
+    domain: video_audio_coherence
+    group: plausibility
+    implemented: true
+    reference: "ImageBind [12]"
+    metric_unit: "ImageBind cosine similarity (higher better)"
+    description: |
+      Real-world logical soundness — is the occurrence of the sound
+      contextually appropriate for the visual scene? Sampled across
+      energy-concentrated 2s clips, max-pooled inside clip, averaged.
+    applies_when: |
+      Applies whenever both video and non-silent audio are present.
+      Treat as a default cross-modal sanity check.
+
+  # ============================================================
+  # Condition Consistency (4) — Text alignment
+  # ============================================================
+  - name: text_video_consistency
+    display_name: "Text-Video Consistency"
+    domain: condition_consistency
+    group: text_consistency
+    implemented: true
+    reference: "ViCLIP [39]"
+    metric_unit: "ViCLIP cosine similarity (higher better)"
+    description: |
+      Whether visual content accurately reflects the textual prompt.
+      Spatio-temporal features from ViCLIP vs encoded prompt, averaged
+      over uniformly sampled segments.
+    applies_when: |
+      Always applicable when a text prompt is provided. Treat as a
+      default text-alignment check on the video side.
+
+  - name: text_audio_consistency
+    display_name: "Text-Audio Consistency"
+    domain: condition_consistency
+    group: text_consistency
+    implemented: true
+    reference: "CLAP [40]"
+    metric_unit: "CLAP cosine similarity (higher better)"
+    description: |
+      Whether generated acoustic elements correspond to audio-related
+      instructions in the prompt. CLAP cosine similarity over sliding
+      windows, silent segments filtered by RMS threshold.
+    applies_when: |
+      Applies when the prompt contains audio-related instructions
+      (mentions of speech content, music, sound effects, ambience) AND
+      the sample has a non-silent audio track. Skip if the prompt is
+      purely visual.
+
+  - name: text_av_consistency
+    display_name: "Text-AV Consistency"
+    domain: condition_consistency
+    group: text_consistency
+    implemented: true
+    reference: "ViCLIP [39] + CLAP [40] + ImageBind [12]"
+    metric_unit: "Duration-weighted multi-modal alignment (higher better)"
+    description: |
+      Precise alignment of visual events and audio onset/offset with
+      timestamps in the prompt. Combines ViCLIP, CLAP, ImageBind with
+      temporal IoU between segmented scenes and prompt timestamps.
+    applies_when: |
+      Applies when the prompt specifies timed structure (e.g. multiple
+      shots with time ranges, ordered events). Skip for prompts that are
+      a single descriptive sentence with no temporal structure.
+
+  - name: text_video_style_consistency
+    display_name: "Text-Video Style Consistency"
+    domain: condition_consistency
+    group: text_consistency
+    implemented: true
+    reference: "VBench [21]"
+    metric_unit: "CLIP style cosine similarity (higher better)"
+    description: |
+      Adherence to specific aesthetic style instructions in the prompt
+      (CLIP-based style alignment).
+    applies_when: |
+      Applies when the prompt contains explicit style cues (e.g.
+      "cinematic", "anime", "watercolour", "1980s VHS"). Skip if no
+      style keyword is present.

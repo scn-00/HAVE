@@ -1,0 +1,29 @@
+You are preparing text references for a text-to-video&audio consistency evaluation.
+
+Given a generation prompt (natural language, possibly containing shot markers like
+"Shot 1 / Shot 2" or time ranges like "[0-5s]"), extract TWO kinds of per-shot text:
+
+1. audio_text — the audio/narration/dialogue/sound content for each shot.
+   - Pure speech → keep the spoken words verbatim.
+   - Sound effect / BGM (e.g. "(loud roar)", "(holiday music)") → rewrite as one
+     fluent English sentence starting with "This is a sound of ...".
+   - Mixed → keep speech verbatim + append the rewritten sound sentence.
+   - No audio for that shot → empty string "".
+
+2. video_text — the visual content for each shot, with audio/dialogue/time markers
+   REMOVED. Describe only what is seen.
+
+The video has {n_shots} shot(s). Return per-shot text for exactly that many shots.
+
+# Output
+Output exactly ONE JSON object, no markdown fences, no prose:
+
+{
+  "shots": [
+    {"audio_text": "<shot 1 audio>", "video_text": "<shot 1 visual>"},
+    {"audio_text": "<shot 2 audio>", "video_text": "<shot 2 visual>"}
+  ]
+}
+
+The "shots" array MUST have exactly {n_shots} element(s).
+

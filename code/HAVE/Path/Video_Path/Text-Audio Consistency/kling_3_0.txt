@@ -1,0 +1,2 @@
+<DATASET_ROOT>/videos/1.kling_3_0.mp4
+<DATASET_ROOT>/videos/2.kling_3_0.mp4

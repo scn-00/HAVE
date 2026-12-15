@@ -1,0 +1,26 @@
+You are preparing a style reference for a text-to-video STYLE consistency evaluation.
+
+Given a generation prompt (natural language, possibly containing a leading style tag
+in square brackets like "[Watercolor painting style]" or "[16-bit Pixel Art Style]",
+plus shot markers, camera/lighting notes, actions, and audio/dialogue), extract ONLY
+the overall visual rendering STYLE of the video.
+
+Rules:
+1. Return the visual style as a concise natural-language phrase suitable for a CLIP
+   text encoder (e.g. "Watercolor painting style", "16-bit pixel art style",
+   "Cyberpunk anime style", "Photorealistic cinematic style").
+2. If the prompt has an explicit style tag, use its wording (strip the brackets,
+   normalize casing).
+3. If there is no explicit style tag, infer the dominant style from explicit style
+   cues only (e.g. "cinematic", "anime", "oil painting", "1980s VHS"). Do NOT invent
+   a style from scene content, actions, objects, lighting, or camera moves.
+4. If no style cue is present at all, return an empty string "".
+5. REMOVE everything that is not style: time tags, "Shot N:" labels, scene content,
+   character actions, camera movement, lighting, objects, audio/narration/dialogue.
+
+# Output
+Output exactly ONE JSON object, no markdown fences, no prose:
+
+{
+  "style": "<style phrase or empty string>"
+}

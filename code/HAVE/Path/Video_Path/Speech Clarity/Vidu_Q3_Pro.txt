@@ -1,0 +1,2 @@
+<DATASET_ROOT>/videos/1.Vidu_Q3_Pro.mp4
+<DATASET_ROOT>/videos/2.Vidu_Q3_Pro.mp4

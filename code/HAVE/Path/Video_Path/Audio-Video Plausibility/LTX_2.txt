@@ -1,0 +1,2 @@
+<DATASET_ROOT>/videos/1.LTX_2.mp4
+<DATASET_ROOT>/videos/2.LTX_2.mp4
