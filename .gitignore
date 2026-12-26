@@ -1,0 +1,36 @@
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+dist/
+build/
+.venv/
+venv/
+
+# Large model weights, videos, and runtime outputs
+code/pretrained_models_weights/
+code/videos/*.mp4
+code/videos/*.mkv
+code/videos/*.avi
+code/videos/*.mov
+code/Agent/runs/
+code/Agent/inputs.jsonl
+**/Score/
+**/Score_norm/
+*.log

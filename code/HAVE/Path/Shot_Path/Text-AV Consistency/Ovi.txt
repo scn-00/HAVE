@@ -1,0 +1,3 @@
+video,scenes,video_path
+id1.Ovi.mp4,"[s1, e1]",<DATASET_ROOT>/videos/id1.Ovi.mp4
+id2.Ovi.mp4,"[s1, e1]",<DATASET_ROOT>/videos/id2.Ovi.mp4

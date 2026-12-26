@@ -1,0 +1,2 @@
+<DATASET_ROOT>/videos/1.Seedance1_5.mp4
+<DATASET_ROOT>/videos/2.Seedance1_5.mp4

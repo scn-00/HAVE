@@ -1,0 +1,3 @@
+video,scenes,video_path
+id1.Seedance2.mp4,"[s1, e1]",<DATASET_ROOT>/videos/id1.Seedance2.mp4
+id2.Seedance2.mp4,"[s1, e1]",<DATASET_ROOT>/videos/id2.Seedance2.mp4

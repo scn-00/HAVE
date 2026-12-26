@@ -1,0 +1,50 @@
+# Agent runtime config
+
+# ============ LLM Models ============
+# Reasoning LLM (dimension_selection / report_gen / text extraction, pure text/multimodal reasoning)
+qwen_plus_model: "qwen-plus"
+
+# Video recognition LLM (watches video)
+qwen_omni_model: "qwen3-omni-flash"
+
+# Report generation LLM (can be same as qwen_plus; keep separate for easier model swap)
+report_model: "qwen-plus"
+
+# OpenAI-compatible API base URL (configured via DASHSCOPE_BASE_URL in .env, or set here)
+dashscope_base_url: ""
+
+# Single request timeout (seconds)
+request_timeout_sec: 180
+
+# Phase 1 per-sample LLM concurrency limit (recognition + selection)
+llm_concurrency: 8
+
+
+# ============ HAVE Script Execution ============
+# HAVE code root (read-only). Default: auto-derived from repo structure; can override with absolute path.
+have_root: null            # null = auto-use <repo>/HAVE
+
+# Python interpreter (for subprocess running HAVE scripts). null = use current sys.executable
+have_python: null
+
+# Phase 2 GPU serial (original HAVE script is single-process, afraid of concurrent GPU memory explosion)
+gpu_serial: true
+
+# Single dimension script timeout (seconds); timeout marks error, does not halt batch
+script_timeout_sec: 3600
+
+# Evaluator versions for the 5 dual-version dimensions ("v1" or "v2")
+default_script_versions:
+  naturalness: "v1"
+  speech_clarity: "v1"
+  stability: "v1"
+  action_consistency: "v1"
+  causality_consistency: "v1"
+
+
+# ============ Post-Evaluation Min-Max Normalization ============
+# Behavior when a dimension has only 1 valid sample or identical scores (max == min):
+#   "keep"      -> keep original score unchanged (default)
+#   "normalize" -> map tied/single score to norm_equal_value
+norm_equal_mode: "keep"
+norm_equal_value: 0.5
